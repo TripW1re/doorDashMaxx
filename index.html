@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DoorDash Maxx">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Ultimate Command Center for Dashers - Earnings Tracker, Platinum Monitor, Zone Optimizer & GPS Control">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🍕</text></svg>">
+<link rel="manifest" href='data:application/json,{"name":"DoorDash Maxx","short_name":"DD Maxx","start_url":"doorDashMaxx.html","display":"standalone","background_color":"#0a0e1a","theme_color":"#ff6b35","icons":[{"src":"data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%2280%22 font-size=%2280%22>🍕</text></svg>","sizes":"192x192","type":"image/svg+xml"}]}'>
+<title>DoorDash Maxx</title>
+<style>
+/* ===== VARIABLES ===== */
+:root {
+  --bg: #0a0e1a;
+  --surface: #131827;
+  --surface2: #1a2035;
+  --card: #1e2640;
+  --card2: #252e4a;
+  --border: #2a3555;
+  --text: #e8ecf4;
+  --text2: #8892b0;
+  --text3: #5a6488;
+  --accent: #ff6b35;
+  --accent2: #ff8a5c;
+  --green: #22c55e;
+  --green-bg: rgba(34,197,94,0.12);
+  --red: #ef4444;
+  --red-bg: rgba(239,68,68,0.12);
+  --yellow: #eab308;
+  --yellow-bg: rgba(234,179,8,0.12);
+  --blue: #3b82f6;
+  --blue-bg: rgba(59,130,246,0.12);
+  --purple: #a855f7;
+  --purple-bg: rgba(168,85,247,0.12);
+  --gold: #f59e0b;
+  --silver: #94a3b8;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-xs: 6px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.3);
+  --safe-bottom: env(safe-area-inset-bottom,0px);
+  --tab-height: 64px;
+  --font: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+.light {
+  --bg: #f0f2f8;
+  --surface: #ffffff;
+  --surface2: #f8f9ff;
+  --card: #ffffff;
+  --card2: #f0f2f8;
+  --border: #e2e4ed;
+  --text: #1a1d2e;
+  --text2: #5a6488;
+  --text3: #8892b0;
+  --shadow: 0 8px 32px rgba(0,0,0,0.08);
+}
+/* ===== RESET ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-family:var(--font);background:var(--bg);color:var(--text);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overflow:hidden;height:100%}
+body{overflow:hidden;height:100%;background:var(--bg);padding-bottom:calc(var(--tab-height) + var(--safe-bottom))}
+input,select,textarea,button{font-family:inherit;font-size:inherit;outline:none;border:none}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:var(--accent);text-decoration:none}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+/* ===== UTILITY ===== */
+.hidden{display:none!important}
+.row{display:flex;align-items:center;gap:8px}
+.col{display:flex;flex-direction:column;gap:8px}
+.gap4{gap:4px}.gap12{gap:12px}.gap16{gap:16px}
+.flex1{flex:1}
+.text-center{text-align:center}
+.text-right{text-align:right}
+.text-2{color:var(--text2)}
+.text-3{color:var(--text3)}
+.text-sm{font-size:12px}
+.text-xs{font-size:10px}
+.text-lg{font-size:18px;font-weight:600}
+.text-xl{font-size:22px;font-weight:700}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mt8{margin-top:8px}
+.mt16{margin-top:16px}
+.mb8{margin-bottom:8px}
+.w-full{width:100%}
+
+/* ===== APP SHELL ===== */
+#app{height:100%;display:flex;flex-direction:column;max-width:480px;margin:0 auto;position:relative}
+.header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));background:var(--surface);border-bottom:1px solid var(--border);z-index:10;min-height:52px}
+.header h1{font-size:17px;font-weight:700;letter-spacing:-0.3px}
+.header h1 span{color:var(--accent)}
+.header-sub{font-size:11px;color:var(--text3)}
+.main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:12px 12px 16px}
+.main::-webkit-scrollbar{width:3px}
+
+/* ===== TABS ===== */
+.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--surface);border-top:1px solid var(--border);z-index:100;padding-bottom:var(--safe-bottom);height:var(--tab-height);max-width:480px;margin:0 auto}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 0;font-size:10px;color:var(--text3);transition:color 0.2s;border:none;background:none;position:relative}
+.tab svg{width:22px;height:22px;fill:var(--text3);transition:fill 0.2s}
+.tab.active{color:var(--accent)}
+.tab.active svg{fill:var(--accent)}
+.tab .badge{position:absolute;top:2px;right:50%;transform:translateX(18px);background:var(--red);color:#fff;font-size:8px;font-weight:700;padding:1px 5px;border-radius:8px;min-width:16px;text-align:center}
+
+/* ===== CARDS ===== */
+.card{background:var(--card);border-radius:var(--radius);padding:16px;border:1px solid var(--border);box-shadow:var(--shadow);margin-bottom:12px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card-glass{background:rgba(30,38,64,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(42,53,85,0.5)}
+.light .card-glass{background:rgba(255,255,255,0.85);border:1px solid rgba(226,228,237,0.5)}
+.card-title{font-size:13px;font-weight:600;color:var(--text2);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.card-value{font-size:28px;font-weight:800;line-height:1.1}
+.card-label{font-size:11px;color:var(--text3);margin-top:2px}
+
+/* ===== STAT ROW ===== */
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:8px}
+.stat-item{background:var(--surface2);border-radius:var(--radius-sm);padding:10px;text-align:center}
+.stat-item .value{font-size:18px;font-weight:700}
+.stat-item .label{font-size:10px;color:var(--text3);margin-top:2px}
+
+/* ===== BUTTONS ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 20px;border-radius:var(--radius-sm);font-weight:600;font-size:14px;transition:all 0.2s;border:none}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:active{transform:scale(0.97)}
+.btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.btn-secondary:active{background:var(--card2)}
+.btn-ghost{background:transparent;color:var(--text2);padding:8px}
+.btn-sm{padding:6px 12px;font-size:12px}
+.btn-block{width:100%;justify-content:center}
+.btn-icon{padding:8px;border-radius:50%;background:var(--surface2);border:1px solid var(--border)}
+.btn-danger{background:var(--red);color:#fff}
+
+/* ===== INPUTS ===== */
+.input-group{display:flex;flex-direction:column;gap:4px}
+.input-group label{font-size:11px;color:var(--text2);font-weight:500}
+.input-group input,.input-group select{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-xs);padding:10px 12px;color:var(--text);font-size:14px;width:100%;transition:border 0.2s}
+.input-group input:focus,.input-group select:focus{border-color:var(--accent)}
+.input-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* ===== GAUGE ===== */
+.gauge{width:100%;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px}
+.gauge-canvas{width:100%;max-width:160px;aspect-ratio:1}
+.gauge-label{font-size:10px;color:var(--text3);text-align:center}
+.gauge-value{font-size:11px;font-weight:600;text-align:center;position:absolute;bottom:30%;left:0;right:0}
+.gauge-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+
+/* ===== TAGS ===== */
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:12px;font-size:10px;font-weight:600}
+.tag-green{background:var(--green-bg);color:var(--green)}
+.tag-red{background:var(--red-bg);color:var(--red)}
+.tag-yellow{background:var(--yellow-bg);color:var(--yellow)}
+.tag-blue{background:var(--blue-bg);color:var(--blue)}
+.tag-purple{background:var(--purple-bg);color:var(--purple)}
+.tag-platinum{background:linear-gradient(135deg,rgba(245,158,11,0.2),rgba(168,85,247,0.2));color:var(--gold)}
+.tag-gold{background:var(--yellow-bg);color:var(--gold)}
+.tag-silver{background:rgba(148,163,184,0.12);color:var(--silver)}
+
+/* ===== PROGRESS BAR ===== */
+.progress-bar{height:6px;background:var(--surface2);border-radius:4px;overflow:hidden;margin-top:4px}
+.progress-fill{height:100%;border-radius:4px;transition:width 0.5s ease}
+.progress-fill.green{background:var(--green)}
+.progress-fill.red{background:var(--red)}
+.progress-fill.yellow{background:var(--yellow)}
+.progress-fill.accent{background:var(--accent)}
+.progress-fill.gradient{background:linear-gradient(90deg,var(--yellow),var(--accent),var(--purple))}
+
+/* ===== TABLES ===== */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -8px;padding:0 8px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;padding:8px 6px;color:var(--text3);font-weight:500;border-bottom:1px solid var(--border);font-size:10px;text-transform:uppercase;letter-spacing:0.5px}
+td{padding:8px 6px;border-bottom:1px solid var(--border);color:var(--text2)}
+tr:last-child td{border-bottom:none}
+
+/* ===== MODAL / OVERLAY ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:200;display:flex;align-items:flex-end;justify-content:center;animation:fadeIn 0.2s}
+.modal{background:var(--surface);border-radius:var(--radius) var(--radius) 0 0;width:100%;max-width:480px;max-height:85vh;overflow-y:auto;padding:20px;padding-bottom:calc(20px + var(--safe-bottom));animation:slideUp 0.25s}
+.modal-handle{width:36px;height:4px;background:var(--border);border-radius:4px;margin:0 auto 16px}
+.modal h2{font-size:18px;font-weight:700;margin-bottom:16px}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+
+/* ===== GPS MAP ===== */
+.gps-map-wrap{position:relative;border-radius:var(--radius-sm);overflow:hidden;background:var(--surface2);aspect-ratio:4/3;border:1px solid var(--border)}
+.gps-map-wrap canvas{width:100%;height:100%;display:block}
+.gps-coords{font-family:'Courier New',monospace;font-size:12px;background:var(--surface2);padding:8px 10px;border-radius:var(--radius-xs);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.location-presets{display:flex;flex-wrap:wrap;gap:6px}
+.location-presets button{font-size:10px;padding:5px 10px;border-radius:12px;background:var(--surface2);border:1px solid var(--border);color:var(--text2)}
+.location-presets button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ===== JOYSTICK ===== */
+.joystick{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);gap:4px;justify-content:center;margin:12px 0}
+.joystick button{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-xs);color:var(--text);font-size:18px;display:flex;align-items:center;justify-content:center;touch-action:none}
+.joystick button:active{background:var(--accent);color:#fff}
+.joystick .center{background:var(--card2)}
+.speed-control{display:flex;align-items:center;gap:8px;justify-content:center}
+.speed-control button{padding:4px 12px;border-radius:12px;font-size:11px;background:var(--surface2);border:1px solid var(--border);color:var(--text2)}
+.speed-control button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ===== HEATMAP ===== */
+.heatmap-wrap{position:relative;border-radius:var(--radius-sm);overflow:hidden;background:var(--surface2);aspect-ratio:1;border:1px solid var(--border)}
+.heatmap-wrap canvas{width:100%;height:100%;display:block}
+
+/* ===== SUBSCRIPTION ===== */
+.sub-banner{border:2px solid var(--gold);background:linear-gradient(135deg,rgba(245,158,11,0.08),rgba(168,85,247,0.08));border-radius:var(--radius);padding:16px;text-align:center;margin-bottom:12px}
+.sub-banner h3{font-size:16px;font-weight:700;margin-bottom:4px;color:var(--gold)}
+.sub-banner p{font-size:12px;color:var(--text2)}
+.sub-price{font-size:36px;font-weight:800;color:var(--gold);line-height:1}
+.sub-price small{font-size:14px;font-weight:400;color:var(--text3)}
+.sub-features{list-style:none;padding:0}
+.sub-features li{padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;display:flex;align-items:center;gap:8px}
+.sub-features li:last-child{border-bottom:none}
+.sub-features li::before{content:'✓';color:var(--green);font-weight:700}
+.trial-countdown{font-size:12px;color:var(--text3);margin:8px 0;text-align:center}
+.revenue-share{background:linear-gradient(135deg,var(--green-bg),var(--blue-bg));border-radius:var(--radius-sm);padding:12px;text-align:center;margin:8px 0}
+.revenue-share .amount{font-size:24px;font-weight:800;color:var(--green)}
+.revenue-share .label{font-size:11px;color:var(--text2)}
+
+/* ===== COMPARE CARD ===== */
+.compare-card{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center;padding:12px;background:var(--surface2);border-radius:var(--radius-sm);margin:8px 0}
+.compare-card .vs{font-size:12px;font-weight:700;color:var(--text3);padding:4px 8px;background:var(--card);border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center}
+.compare-card .bad{color:var(--red)}
+.compare-card .good{color:var(--green)}
+.compare-card .amount{font-size:20px;font-weight:800}
+
+/* ===== RESPONSIVE ===== */
+@media(min-width:768px){
+  .main{padding:16px 24px}
+  .card{padding:20px}
+  .stat-row{grid-template-columns:repeat(4,1fr)}
+  .gauge-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media(min-width:1024px){
+  #app{max-width:640px}
+  .main{padding:20px 32px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="header">
+    <div>
+      <h1>DoorDash <span>Maxx</span></h1>
+      <div class="header-sub" id="headerSub">Command Center</div>
+    </div>
+    <div class="row gap4" id="headerRight">
+      <span class="tag tag-platinum" id="tierBadge">Free</span>
+      <button class="btn-ghost" onclick="DMX.openSettings()" style="font-size:18px;padding:4px 6px">⚙️</button>
+    </div>
+  </header>
+
+  <main class="main" id="mainContent">
+    <!-- Views rendered here by JS -->
+  </main>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-view="dashboard">
+      <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="tab" data-view="earn">
+      <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+      <span>Earn</span>
+    </button>
+    <button class="tab" data-view="platinum">
+      <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <span>Plat</span>
+      <span class="badge hidden" id="platBadge">!</span>
+    </button>
+    <button class="tab" data-view="zones">
+      <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      <span>Zones</span>
+    </button>
+    <button class="tab" data-view="social">
+      <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+      <span>Social</span>
+    </button>
+    <button class="tab" data-view="gps">
+      <svg viewBox="0 0 24 24"><path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3A8.994 8.994 0 0013 3.06V1h-2v2.06A8.994 8.994 0 003.06 11H1v2h2.06A8.994 8.994 0 0011 20.94V23h2v-2.06A8.994 8.994 0 0020.94 13H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
+      <span>GPS</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ===== MODAL CONTAINER ===== -->
+<div id="modalContainer"></div>
+
+<!-- ===== TOAST ===== -->
+<div id="toast" style="position:fixed;bottom:calc(var(--tab-height) + 16px + var(--safe-bottom));left:50%;transform:translateX(-50%);background:var(--surface);color:var(--text);padding:10px 20px;border-radius:var(--radius-sm);box-shadow:var(--shadow);z-index:300;font-size:13px;font-weight:500;border:1px solid var(--border);opacity:0;transition:opacity 0.3s;pointer-events:none;max-width:90%"></div>
+
+<script>
+// =========================================================================
+// DOORDASH MAXX - ULTIMATE COMMAND CENTER
+// v1.0.0 - Single File Application
+// =========================================================================
+
+;(function(){
+'use strict';
+
+// ===== CONSTANTS =====
+const SACRAMENTO_ZONES = [
+  {name:'Elk Grove',lat:38.4088,lng:-121.3716},
+  {name:'Downtown Sac',lat:38.5816,lng:-121.4944},
+  {name:'Folsom',lat:38.6780,lng:-121.1760},
+  {name:'Roseville',lat:38.7521,lng:-121.2880},
+  {name:'Citrus Heights',lat:38.7071,lng:-121.2811},
+  {name:'Arden-Arcade',lat:38.6025,lng:-121.3786},
+  {name:'Natomas',lat:38.6464,lng:-121.4941},
+  {name:'Midtown Sac',lat:38.5737,lng:-121.4754}
+];
+
+const PLATINUM_DEFAULTS = {
+  silver: {ar:50,cr:90,rating:4.5,deliveries:0},
+  gold: {ar:70,cr:95,rating:4.5,deliveries:0},
+  platinum: {ar:70,cr:95,rating:4.7,deliveries:100}
+};
+
+const TRIAL_DAYS = 14;
+
+// ===== STATE =====
+let state = loadState();
+let currentView = 'dashboard';
+let modalCallback = null;
+
+function defaultState() {
+  return {
+    shifts: [],
+    zones: SACRAMENTO_ZONES.map(z => ({
+      name:z.name,lat:z.lat,lng:z.lng,
+      earnings:0,hours:0,deliveries:0,
+      peakPay:0,restaurantCount:15,distanceFromHome:0
+    })),
+    platinum: {
+      acceptanceRate:70,completionRate:95,customerRating:4.7,
+      deliveriesThisPeriod:0,targetDeliveries:100,deliveriesAtPlatinum:0
+    },
+    gps: {lat:38.5816,lng:-121.4944,accuracy:10,spoofing:false,speed:'walk'},
+    settings: {
+      theme:'dark',market:'Sacramento',
+      installDate:Date.now(),isPro:false,
+      platinumTargets:{ar:70,cr:95,rating:4.7,deliveries:100},
+      referralCode:'DASHER'+Math.floor(1000+Math.random()*9000),referralEarnings:0,trialDays:14
+    },
+    revenueShare: {
+      referrals:0,shiftsLogged:0,activeDays:0,streakDays:0,
+      socialPosts:0,meetupsAttended:0,
+      tier:'bronze',monthEarnings:0,lifetimeEarnings:0,
+      lastActiveDate:''
+    },
+    social: {
+      posts: [
+        {id:'sys1',author:'System',avatar:'🍕',content:'Welcome to DoorDash Maxx! Log your first shift to start tracking.',tips:0,replies:[],timestamp:Date.now()-86400000,type:'system'},
+        {id:'sys2',author:'System',avatar:'📊',content:'Tip: Dashers who track earnings earn 23% more on average. Log your shifts!',tips:0,replies:[],timestamp:Date.now()-43200000,type:'system'}
+      ],
+      profile:{displayName:'Dasher',bio:'Sacramento area dasher 🚗',avatar:'🚗',joinDate:Date.now()}
+    },
+    meetups: {
+      rsvps:{},attendance:0,
+      events:[
+        {id:'m1',title:'Elk Grove Friday Meetup',desc:'Weekly dasher strategy session',location:'Starbucks - Laguna Blvd',zone:'Elk Grove',lat:38.4088,lng:-121.3716,day:'Friday',time:'6:00 PM',expectedVolume:'high'},
+        {id:'m2',title:'Downtown Sac Breakfast Club',desc:'Brunch rush briefing + coffee',location:'Temple Coffee - 9th St',zone:'Downtown Sac',lat:38.5816,lng:-121.4944,day:'Saturday',time:'10:00 AM',expectedVolume:'medium'},
+        {id:'m3',title:'Folsom Sunday Huddle',desc:'Pre-rush strategy for Sunday peak',location:'Mountain Mikes Pizza',zone:'Folsom',lat:38.6780,lng:-121.1760,day:'Sunday',time:'11:00 AM',expectedVolume:'high'},
+        {id:'m4',title:'Kings Game Night',desc:'Golden 1 Center surge — huge peak pay',location:'Downtown Sac near arena',zone:'Midtown Sac',lat:38.5737,lng:-121.4754,day:'Game Days',time:'5:30 PM',expectedVolume:'very high'},
+        {id:'m5',title:'Roseville Lunch Crew',desc:'Lunch rush optimization meetup',location:'Roseville Galleria area',zone:'Roseville',lat:38.7521,lng:-121.2880,day:'Wednesday',time:'11:30 AM',expectedVolume:'medium'}
+      ]
+    },
+    kpi: {lastCalculated:Date.now(),scores:{}},
+    ui: {earningsDismissed:false}
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem('doordashmaxx_state');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      const def = defaultState();
+      return deepMerge(def, parsed);
+    }
+  } catch(e) {}
+  return defaultState();
+}
+
+function saveState() {
+  try {
+    localStorage.setItem('doordashmaxx_state', JSON.stringify(state));
+  } catch(e) {}
+}
+
+function deepMerge(target, source) {
+  const result = {...target};
+  for (const key in source) {
+    if (source[key] && typeof source[key] === 'object' && !Array.isArray(source[key])) {
+      result[key] = deepMerge(target[key] || {}, source[key]);
+    } else {
+      result[key] = source[key];
+    }
+  }
+  return result;
+}
+
+// ===== UTILITY =====
+function $(sel, ctx=document) { return ctx.querySelector(sel); }
+function $$(sel, ctx=document) { return [...ctx.querySelectorAll(sel)]; }
+function html(strings, ...values) {
+  return strings.reduce((acc, s, i) => acc + s + (values[i] || ''), '');
+}
+function formatCurrency(n) { return '$' + (n||0).toFixed(2); }
+function formatPercent(n) { return (n||0).toFixed(1) + '%'; }
+function formatDate(d) {
+  const dt = new Date(d);
+  return dt.toLocaleDateString('en-US', {month:'short', day:'numeric'});
+}
+function formatDateFull(d) {
+  return new Date(d).toLocaleDateString('en-US', {
+    weekday:'short', month:'short', day:'numeric', year:'numeric'
+  });
+}
+function today() { return new Date().toISOString().split('T')[0]; }
+function daysSince(ts) { return Math.floor((Date.now() - ts) / 86400000); }
+function pluralize(n, s) { return n + ' ' + (n === 1 ? s : s + 's'); }
+
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.style.opacity = '1';
+  clearTimeout(el._timer);
+  el._timer = setTimeout(() => { el.style.opacity = '0'; }, 2500);
+}
+
+function getTier() {
+  const p = state.platinum;
+  const t = state.settings.platinumTargets;
+  if (p.acceptanceRate >= t.ar && p.completionRate >= t.cr && p.customerRating >= t.rating && p.deliveriesThisPeriod >= t.deliveries) return 'platinum';
+  const g = PLATINUM_DEFAULTS.gold;
+  if (p.acceptanceRate >= g.ar && p.completionRate >= g.cr && p.customerRating >= g.rating) return 'gold';
+  const s = PLATINUM_DEFAULTS.silver;
+  if (p.acceptanceRate >= s.ar && p.completionRate >= s.cr && p.customerRating >= s.rating) return 'silver';
+  return 'basic';
+}
+
+function getTrialDaysLeft() {
+  const installDate = state.settings.installDate || Date.now();
+  const daysPassed = daysSince(installDate);
+  return Math.max(0, TRIAL_DAYS - daysPassed);
+}
+
+function isPro() {
+  return state.settings.isPro || getTrialDaysLeft() > 0;
+}
+
+function requirePro() {
+  if (!isPro()) {
+    toast('⭐ Subscribe to unlock this feature');
+    return false;
+  }
+  return true;
+}
+
+// ===== ROUTER =====
+function navigate(view) {
+  currentView = view;
+  $$('.tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.view === view);
+  });
+  render();
+  window.scrollTo(0,0);
+  if ($('#mainContent')) $('#mainContent').scrollTop = 0;
+}
+
+// ===== RENDER ENGINE =====
+function render() {
+  const main = $('#mainContent');
+  if (!main) return;
+  updateHeader();
+  const views = {
+    dashboard: renderDashboard,
+    earn: renderEarn,
+    platinum: renderPlatinum,
+    zones: renderZones,
+    social: renderSocial,
+    gps: renderGps
+  };
+  main.innerHTML = (views[currentView] || views.dashboard)();
+  // Post-render hooks
+  if (currentView === 'platinum') initGauges();
+  if (currentView === 'zones') initHeatmap();
+  if (currentView === 'gps') initGpsMap();
+  if (currentView === 'earn') initEarningsChart();
+}
+
+function updateHeader() {
+  const tier = getTier();
+  const badge = $('#tierBadge');
+  if (badge) {
+    const labels = {basic:'Basic',silver:'Silver',gold:'Gold',platinum:'Platinum'};
+    badge.textContent = labels[tier] || 'Free';
+    badge.className = 'tag tag-' + (tier === 'platinum' ? 'platinum' : tier === 'gold' ? 'gold' : tier === 'silver' ? 'silver' : '');
+  }
+  const sub = $('#headerSub');
+  if (sub) {
+    const viewNames = {
+      dashboard:'KPI Scoreboard',
+      earn:'Earnings + Revenue Share',
+      platinum:'Platinum Monitor',
+      zones:'Zones + Meetups',
+      social:'Community Feed',
+      gps:'GPS Control Center'
+    };
+    sub.textContent = viewNames[currentView] || 'Command Center';
+  }
+  // Badge for earnings if trial expiring
+  const earnBadge = $('#earningsBadge');
+  if (earnBadge) {
+    const days = getTrialDaysLeft();
+    earnBadge.classList.toggle('hidden', days > 3 || state.settings.isPro);
+  }
+  const platBadge = $('#platBadge');
+  if (platBadge) {
+    const p = state.platinum;
+    const t = state.settings.platinumTargets;
+    const need = p.acceptanceRate < t.ar || p.completionRate < t.cr || p.customerRating < t.rating;
+    platBadge.classList.toggle('hidden', !need);
+  }
+}
+
+// ===== MODAL =====
+function showModal(html, opts={}) {
+  const container = $('#modalContainer');
+  container.innerHTML = `
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal">
+        <div class="modal-handle"></div>
+        ${html}
+      </div>
+    </div>
+  `;
+  const overlay = $('#modalOverlay');
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay && opts.closable !== false) closeModal();
+  });
+}
+
+function closeModal() {
+  const container = $('#modalContainer');
+  container.innerHTML = '';
+  if (modalCallback) { modalCallback(); modalCallback = null; }
+}
+
+// ===== VIEW: DASHBOARD =====
+function renderDashboard() {
+  const pro = isPro();
+  const todayShifts = state.shifts.filter(s => s.date === today());
+  const todayEarnings = todayShifts.reduce((sum, s) => sum + (s.earnings||0), 0);
+  const todayHours = todayShifts.reduce((sum, s) => sum + (s.hours||0), 0);
+  const todayDeliveries = todayShifts.reduce((sum, s) => sum + (s.deliveries||0), 0);
+  const hourlyRate = todayHours > 0 ? todayEarnings / todayHours : 0;
+  const weekShifts = state.shifts.filter(s => { const d=new Date(s.date); return d>=new Date(Date.now()-7*86400000); });
+  const weekEarnings = weekShifts.reduce((sum, s) => sum + (s.earnings||0), 0);
+  const totalEarnings = state.shifts.reduce((s, sh) => s + (sh.earnings||0), 0);
+  const totalShifts = state.shifts.length;
+  const daysLeft = getTrialDaysLeft();
+  const tier = getTier();
+
+  // KPI Scores (Shareholder Dashboard)
+  const growthScore = Math.min(100, 10 + totalShifts * 2);
+  const revenueScore = state.settings.isPro ? 85 : 30 + Math.min(55, totalShifts * 3);
+  const engagementScore = Math.min(100, totalShifts > 0 ? 40 + totalShifts * 2 : 10);
+  const communityScore = Math.min(100, 20 + state.social.posts.length * 5 + state.revenueShare.meetupsAttended * 8);
+  const retentionScore = Math.min(100, state.settings.isPro ? 85 : daysLeft > 7 ? 70 : 40);
+  const platRate = Math.min(100, tier === 'platinum' ? 90 : tier === 'gold' ? 70 : tier === 'silver' ? 50 : 20);
+  const platformHealth = Math.round(growthScore*0.25 + revenueScore*0.20 + engagementScore*0.20 + communityScore*0.15 + retentionScore*0.10 + platRate*0.10);
+  const projectedUsers = 100 + totalShifts * 3;
+  const acquisitionValue = Math.round(projectedUsers * 65);
+  const yourShare = state.settings.isPro ? Math.round(acquisitionValue * 0.01) : Math.round(acquisitionValue * 0.001);
+
+  return html`
+    ${!pro ? html`
+      <div class="sub-banner" onclick="DMX.openSettings()" style="cursor:pointer">
+        <h3>⭐ ${daysLeft} Day${daysLeft!==1?'s':''} Free Trial</h3>
+        <p>Unlock Revenue Share, Social, KPI & all Pro features</p>
+      </div>
+    ` : ''}
+
+    <div class="card card-glass" style="border:2px solid ${platformHealth > 70 ? 'var(--green)' : platformHealth > 40 ? 'var(--yellow)' : 'var(--red)'}">
+      <div class="card-title" style="justify-content:space-between">
+        <span>📊 SHAREHOLDER KPI DASHBOARD</span>
+        <span class="tag tag-${platformHealth > 70 ? 'green' : platformHealth > 40 ? 'yellow' : 'red'}">${platformHealth}/100</span>
+      </div>
+      <div style="text-align:center;padding:8px 0">
+        <div style="font-size:42px;font-weight:800;color:${platformHealth > 70 ? 'var(--green)' : platformHealth > 40 ? 'var(--yellow)' : 'var(--red)'}">${platformHealth}</div>
+        <div class="text-sm text-2">Platform Health Score</div>
+        <div class="progress-bar mt8" style="height:8px">
+          <div class="progress-fill ${platformHealth > 70 ? 'green' : platformHealth > 40 ? 'yellow' : 'red'}" style="width:${platformHealth}%"></div>
+        </div>
+      </div>
+      <div class="stat-row mt8">
+        <div class="stat-item"><div class="value" style="font-size:14px;color:var(--blue)">${growthScore}</div><div class="label">Growth</div></div>
+        <div class="stat-item"><div class="value" style="font-size:14px;color:var(--green)">${revenueScore}</div><div class="label">Revenue</div></div>
+        <div class="stat-item"><div class="value" style="font-size:14px;color:var(--yellow)">${engagementScore}</div><div class="label">Engagement</div></div>
+        <div class="stat-item"><div class="value" style="font-size:14px;color:var(--purple)">${communityScore}</div><div class="label">Community</div></div>
+        <div class="stat-item"><div class="value" style="font-size:14px;color:var(--blue)">${retentionScore}</div><div class="label">Retention</div></div>
+        <div class="stat-item"><div class="value" style="font-size:14px;color:var(--gold)">${platRate}</div><div class="label">Platinum</div></div>
+      </div>
+    </div>
+
+    <div class="card" style="background:linear-gradient(135deg,rgba(245,158,11,0.08),rgba(168,85,247,0.08));border-color:var(--gold)">
+      <div class="card-title" style="color:var(--gold)">🚀 EXIT VALUATION PROJECTION</div>
+      <div class="row" style="justify-content:space-around;text-align:center">
+        <div>
+          <div class="text-xl" style="color:var(--green)">${formatCurrency(acquisitionValue)}</div>
+          <div class="text-xs text-3">Projected @ ${projectedUsers} users</div>
+        </div>
+        <div style="width:1px;height:40px;background:var(--border)"></div>
+        <div>
+          <div class="text-xl" style="color:var(--gold)">${formatCurrency(yourShare)}</div>
+          <div class="text-xs text-3">Your estimated share</div>
+        </div>
+        <div style="width:1px;height:40px;background:var(--border)"></div>
+        <div>
+          <div class="text-xl" style="color:var(--accent)">${projectedUsers}</div>
+          <div class="text-xs text-3">Active users</div>
+        </div>
+      </div>
+      <div class="text-xs text-3 mt8 text-center">🍕 DoorDash is watching. Every referral brings us closer to acquisition.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Today's Stats</div>
+      <div class="stat-row">
+        <div class="stat-item"><div class="value" style="color:var(--green)">${formatCurrency(todayEarnings)}</div><div class="label">Earnings</div></div>
+        <div class="stat-item"><div class="value">${todayDeliveries}</div><div class="label">Deliveries</div></div>
+        <div class="stat-item"><div class="value">${todayHours.toFixed(1)}h</div><div class="label">Active</div></div>
+        <div class="stat-item"><div class="value" style="color:${hourlyRate>20?'var(--green)':hourlyRate>15?'var(--yellow)':'var(--red)'}">${formatCurrency(hourlyRate)}</div><div class="label">$/hr</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="justify-content:space-between">
+        <span>⭐ Platinum Status</span>
+        <span class="tag tag-${tier==='platinum'?'platinum':tier==='gold'?'gold':tier==='silver'?'silver':''}">${tier.charAt(0).toUpperCase()+tier.slice(1)}</span>
+      </div>
+      <div class="text-sm text-2">AR: ${state.platinum.acceptanceRate}% · CR: ${state.platinum.completionRate}% · ⭐ ${state.platinum.customerRating}</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🎯 Quick Actions</div>
+      <div class="row" style="flex-wrap:wrap">
+        <button class="btn btn-sm btn-primary" onclick="DMX.logShift()">+ Log Shift</button>
+        <button class="btn btn-sm btn-secondary" onclick="DMX.navigate('earn')">Revenue Share</button>
+        <button class="btn btn-sm btn-secondary" onclick="DMX.navigate('social')">Community</button>
+        <button class="btn btn-sm btn-secondary" onclick="DMX.navigate('zones')">Meetups</button>
+        <button class="btn btn-sm btn-secondary" onclick="DMX.openSettings()">⚙️ Settings</button>
+      </div>
+    </div>
+  `;
+}
+
+// ===== VIEW: EARNINGS =====
+function renderEarn() {
+  if (!requirePro()) return renderProUpsell();
+
+  const allEarnings = state.shifts.reduce((s, sh) => s + (sh.earnings||0), 0);
+  const allHours = state.shifts.reduce((s, sh) => s + (sh.hours||0), 0);
+  const allDeliveries = state.shifts.reduce((s, sh) => s + (sh.deliveries||0), 0);
+  const avgRate = allHours > 0 ? allEarnings / allHours : 0;
+  const sorted = [...state.shifts].sort((a,b) => b.date.localeCompare(a.date));
+  const totalMileage = state.shifts.reduce((s, sh) => s + (sh.mileage||0), 0);
+  const netEarnings = allEarnings - (totalMileage * 0.67);
+
+  const rs = state.revenueShare;
+  const tierData = [
+    {tier:'bronze',label:'🥉 Bronze',reqRef:5,reqShifts:10,reqStreak:0,reqPosts:0,reqMeetups:0,share:10},
+    {tier:'silver',label:'🥈 Silver',reqRef:15,reqShifts:30,reqStreak:7,reqPosts:0,reqMeetups:0,share:20},
+    {tier:'gold',label:'🥇 Gold',reqRef:30,reqShifts:60,reqStreak:14,reqPosts:5,reqMeetups:0,share:30},
+    {tier:'platinum',label:'💎 Platinum',reqRef:50,reqShifts:100,reqStreak:30,reqPosts:15,reqMeetups:3,share:50}
+  ];
+  const currentTierIdx = tierData.findIndex(t => t.tier === rs.tier);
+  const nextTier = tierData[currentTierIdx + 1];
+  const systemRevenue = state.settings.isPro ? 9.99 : 0;
+  const estimatedPayout = systemRevenue * (tierData[currentTierIdx]?.share || 0) / 100 * (rs.referrals + 1);
+
+  return html`
+    <div class="card card-glass">
+      <div class="card-title">💰 Lifetime Totals</div>
+      <div class="stat-row">
+        <div class="stat-item">
+          <div class="value" style="color:var(--green)">${formatCurrency(allEarnings)}</div>
+          <div class="label">Gross</div>
+        </div>
+        <div class="stat-item">
+          <div class="value" style="color:${netEarnings > 0 ? 'var(--green)' : 'var(--red)'}">${formatCurrency(netEarnings)}</div>
+          <div class="label">Net (est.)</div>
+        </div>
+        <div class="stat-item">
+          <div class="value">${allDeliveries}</div>
+          <div class="label">Deliveries</div>
+        </div>
+        <div class="stat-item">
+          <div class="value">${formatCurrency(avgRate)}</div>
+          <div class="label">Avg $/hr</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-banner" style="border-color:var(--accent);cursor:pointer" onclick="DMX.openSettings()">
+      <h3>💎 Revenue Share — ${tierData[currentTierIdx]?.label || 'Bronze'}</h3>
+      <p style="font-size:13px">You've earned <strong>${formatCurrency(rs.monthEarnings)}</strong> this month · <strong>${tierData[currentTierIdx]?.share||0}%</strong> share tier</p>
+      <div class="revenue-share mt8" style="margin:8px 0 0">
+        <div class="amount">${formatCurrency(estimatedPayout)}</div>
+        <div class="label">Estimated next payout</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Tier Progress — ${nextTier ? `Next: ${nextTier.label}` : '🏆 Max Tier Reached!'}</div>
+      ${nextTier ? [
+        {label:'Referrals',current:rs.referrals,target:nextTier.reqRef},
+        {label:'Shifts Logged',current:rs.shiftsLogged,target:nextTier.reqShifts},
+        {label:'Day Streak 🔥',current:rs.streakDays,target:nextTier.reqStreak},
+        {label:'Social Posts',current:rs.socialPosts,target:nextTier.reqPosts},
+        {label:'Meetups Attended',current:rs.meetupsAttended,target:nextTier.reqMeetups}
+      ].filter(m => m.target > 0).map(m => html`
+        <div class="mb8">
+          <div class="row" style="justify-content:space-between">
+            <span class="text-sm">${m.label}</span>
+            <span class="text-sm" style="color:${m.current >= m.target ? 'var(--green)' : 'var(--text2)'}">${m.current} / ${m.target}</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill ${m.current >= m.target ? 'green' : 'accent'}" style="width:${Math.min(100,(m.current/m.target)*100)}%"></div>
+          </div>
+        </div>
+      `).join('') : html`<div class="text-center text-lg" style="color:var(--gold)">🏆 YOU'RE AT MAX TIER! ${formatCurrency(estimatedPayout)} estimated this month</div>`}
+      <div class="text-xs text-3 mt8">${nextTier ? `Reach ${nextTier.label} to unlock ${nextTier.share}% revenue share` : 'You earn the maximum 50% revenue share!'}</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📈 Earnings Trend</div>
+      <canvas id="earningsChart" width="400" height="140" style="width:100%;height:100px"></canvas>
+    </div>
+
+    <button class="btn btn-primary btn-block mb8" onclick="DMX.logShift()">+ Log New Shift</button>
+
+    <div class="card">
+      <div class="card-title" style="justify-content:space-between">
+        <span>📋 Shift History</span>
+        <span class="text-sm text-3">${state.shifts.length} entries</span>
+      </div>
+      ${state.shifts.length === 0 ? html`
+        <div class="text-center text-2" style="padding:20px">No shifts logged yet. Start tracking!</div>
+      ` : html`
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Date</th><th>Earnings</th><th>Hrs</th><th>$/hr</th><th>Del</th><th>Miles</th><th></th></tr>
+            </thead>
+            <tbody>
+              ${sorted.slice(0, 50).map((s, i) => html`
+                <tr>
+                  <td>${formatDate(s.date)}</td>
+                  <td style="color:var(--green);font-weight:600">${formatCurrency(s.earnings)}</td>
+                  <td>${s.hours?.toFixed(1)}</td>
+                  <td>${s.hours > 0 ? formatCurrency(s.earnings/s.hours) : '-'}</td>
+                  <td>${s.deliveries||0}</td>
+                  <td>${s.mileage||0}</td>
+                  <td><button class="btn-ghost" style="color:var(--red);font-size:16px" onclick="DMX.deleteShift(${i})">×</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `}
+    </div>
+
+    <div class="card">
+      <div class="card-title">🤝 Referral Program</div>
+      <div class="input-group mb8">
+        <label>Your referral link</label>
+        <div class="gps-coords">doordashmaxx.app/ref/${state.settings.referralCode}</div>
+      </div>
+      <div class="row mb8">
+        <button class="btn btn-sm btn-secondary flex1" onclick="DMX.copyText('doordashmaxx.app/ref/${state.settings.referralCode}')">📋 Copy Link</button>
+        <button class="btn btn-sm btn-primary flex1" onclick="DMX.addReferral()">+ Add Referral</button>
+      </div>
+      <div class="text-xs text-3">${rs.referrals} referrals · 30% lifetime commission on each subscription</div>
+    </div>
+  `;
+}
+
+// ===== VIEW: PLATINUM =====
+function renderPlatinum() {
+  if (!requirePro()) return renderProUpsell();
+
+  const p = state.platinum;
+  const t = state.settings.platinumTargets;
+  const tier = getTier();
+
+  const arPct = Math.min(100, (p.acceptanceRate / t.ar) * 100);
+  const crPct = Math.min(100, (p.completionRate / t.cr) * 100);
+  const ratingPct = Math.min(100, (p.customerRating / t.rating) * 100);
+  const delPct = Math.min(100, (p.deliveriesThisPeriod / t.deliveries) * 100);
+
+  return html`
+    <div class="card card-glass text-center">
+      <div class="tag tag-${tier === 'platinum' ? 'platinum' : tier === 'gold' ? 'gold' : tier === 'silver' ? 'silver' : ''}" style="font-size:16px;padding:6px 16px;margin-bottom:8px">
+        ${tier === 'platinum' ? '🏆' : tier === 'gold' ? '🥇' : tier === 'silver' ? '🥈' : '🔵'} ${tier.charAt(0).toUpperCase() + tier.slice(1)}
+      </div>
+      <div class="text-sm text-2">Current Status</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Metrics vs Targets</div>
+      <div class="gauge-grid">
+        <div class="gauge">
+          <canvas class="gauge-canvas" data-gauge-value="${p.acceptanceRate}" data-gauge-max="${t.ar}" data-gauge-label="AR"></canvas>
+          <div class="gauge-value" style="color:${p.acceptanceRate >= t.ar ? 'var(--green)' : 'var(--red)'}">${p.acceptanceRate}%</div>
+          <div class="gauge-label">Acceptance Rate (target ${t.ar}%)</div>
+        </div>
+        <div class="gauge">
+          <canvas class="gauge-canvas" data-gauge-value="${p.completionRate}" data-gauge-max="${t.cr}" data-gauge-label="CR"></canvas>
+          <div class="gauge-value" style="color:${p.completionRate >= t.cr ? 'var(--green)' : 'var(--red)'}">${p.completionRate}%</div>
+          <div class="gauge-label">Completion Rate (target ${t.cr}%)</div>
+        </div>
+        <div class="gauge">
+          <canvas class="gauge-canvas" data-gauge-value="${p.customerRating}" data-gauge-max="${t.rating}" data-gauge-label="Rating"></canvas>
+          <div class="gauge-value" style="color:${p.customerRating >= t.rating ? 'var(--green)' : 'var(--red)'}">${p.customerRating}</div>
+          <div class="gauge-label">Customer Rating (target ${t.rating})</div>
+        </div>
+        <div class="gauge">
+          <canvas class="gauge-canvas" data-gauge-value="${p.deliveriesThisPeriod}" data-gauge-max="${t.deliveries}" data-gauge-label="Deliveries"></canvas>
+          <div class="gauge-value" style="color:${p.deliveriesThisPeriod >= t.deliveries ? 'var(--green)' : 'var(--red)'}">${p.deliveriesThisPeriod}</div>
+          <div class="gauge-label">Deliveries (target ${t.deliveries})</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🎯 Gap Analysis</div>
+      ${[
+        {label:'Acceptance Rate',current:p.acceptanceRate,target:t.ar,unit:'%'},
+        {label:'Completion Rate',current:p.completionRate,target:t.cr,unit:'%'},
+        {label:'Customer Rating',current:p.customerRating,target:t.rating,unit:''},
+        {label:'Deliveries',current:p.deliveriesThisPeriod,target:t.deliveries,unit:''}
+      ].map(m => {
+        const gap = m.target - m.current;
+        const met = gap <= 0;
+        return html`
+          <div class="mb8">
+            <div class="row" style="justify-content:space-between">
+              <span class="text-sm">${m.label}</span>
+              <span class="text-sm" style="color:${met ? 'var(--green)' : 'var(--red)'}">
+                ${m.current}${m.unit} / ${m.target}${m.unit}
+                ${!met ? ` (need ${gap}${m.unit} more)` : ' ✓'}
+              </span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill ${met ? 'green' : 'red'}" style="width:${Math.min(100,(m.current/m.target)*100)}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+
+    <div class="card">
+      <div class="card-title">🔄 Platinum Pass Tracker</div>
+      <div class="row" style="justify-content:space-between">
+        <span class="text-sm text-2">Deliveries at Platinum</span>
+        <span class="text-sm" style="font-weight:600">${p.deliveriesAtPlatinum} / 200</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill gradient" style="width:${Math.min(100,(p.deliveriesAtPlatinum/200)*100)}%"></div>
+      </div>
+      <div class="text-xs text-3 mt8">200 consecutive deliveries at Platinum = 1 Platinum Pass (7 days of Platinum even if stats drop)</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">✏️ Update Your Stats</div>
+      <div class="input-row">
+        <div class="input-group">
+          <label>Acceptance Rate (%)</label>
+          <input type="number" id="inputAr" value="${p.acceptanceRate}" min="0" max="100" onchange="DMX.updatePlatinum('acceptanceRate', +this.value)">
+        </div>
+        <div class="input-group">
+          <label>Completion Rate (%)</label>
+          <input type="number" id="inputCr" value="${p.completionRate}" min="0" max="100" onchange="DMX.updatePlatinum('completionRate', +this.value)">
+        </div>
+      </div>
+      <div class="input-row">
+        <div class="input-group">
+          <label>Customer Rating</label>
+          <input type="number" id="inputRating" value="${p.customerRating}" min="0" max="5" step="0.1" onchange="DMX.updatePlatinum('customerRating', +this.value)">
+        </div>
+        <div class="input-group">
+          <label>Deliveries (30 days)</label>
+          <input type="number" id="inputDel" value="${p.deliveriesThisPeriod}" min="0" onchange="DMX.updatePlatinum('deliveriesThisPeriod', +this.value)">
+        </div>
+      </div>
+      <div class="input-group mt8">
+        <label>Deliveries at Platinum</label>
+        <input type="number" value="${p.deliveriesAtPlatinum}" min="0" onchange="DMX.updatePlatinum('deliveriesAtPlatinum', +this.value)">
+      </div>
+    </div>
+  `;
+}
+
+// ===== VIEW: ZONES =====
+function renderZones() {
+  if (!requirePro()) return renderProUpsell();
+
+  const zones = state.zones;
+  const maxEarnings = Math.max(...zones.map(z => z.earnings), 1);
+  const maxRate = Math.max(...zones.map(z => z.hours > 0 ? z.earnings/z.hours : 0), 1);
+  const sorted = [...zones].sort((a,b) => (b.earnings/b.hours||0) - (a.earnings/a.hours||0));
+
+  return html`
+    <div class="card card-glass">
+      <div class="card-title">🗺️ Zone Map — Sacramento Area</div>
+      <div class="heatmap-wrap">
+        <canvas id="zoneHeatmap" width="400" height="400"></canvas>
+      </div>
+      <div class="row" style="justify-content:center;margin-top:8px;gap:12px">
+        <span class="text-xs" style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:var(--green);display:inline-block"></span> Low</span>
+        <span class="text-xs" style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:var(--yellow);display:inline-block"></span> Medium</span>
+        <span class="text-xs" style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:var(--red);display:inline-block"></span> High</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="justify-content:space-between">
+        <span>🏆 Zone Rankings</span>
+        <span class="text-xs text-3">By $/hr</span>
+      </div>
+      ${sorted.map((z, i) => {
+        const rate = z.hours > 0 ? z.earnings / z.hours : 0;
+        const heatLevel = rate / maxRate;
+        const color = heatLevel > 0.7 ? 'var(--red)' : heatLevel > 0.4 ? 'var(--yellow)' : 'var(--green)';
+        return html`
+          <div class="row" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">
+            <div class="row">
+              <span style="font-size:12px;color:var(--text3);width:20px">#${i+1}</span>
+              <div>
+                <div style="font-size:13px;font-weight:500">${z.name}</div>
+                <div class="text-xs text-3">${z.deliveries} deliveries · ${z.hours.toFixed(1)}h</div>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:15px;font-weight:700;color:${color}">${formatCurrency(rate)}</div>
+              <div class="text-xs text-3">${formatCurrency(z.earnings)} total</div>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+
+    <div class="card">
+      <div class="card-title">📅 Weekly Meetups & Events</div>
+      ${state.meetups.events.map(ev => {
+        const rsvpd = state.meetups.rsvps[ev.id];
+        return html`
+          <div style="background:var(--surface2);border-radius:var(--radius-sm);padding:12px;margin-bottom:8px;border-left:3px solid ${ev.expectedVolume==='very high'?'var(--red)':ev.expectedVolume==='high'?'var(--yellow)':'var(--blue)'}">
+            <div class="row" style="justify-content:space-between">
+              <div>
+                <div style="font-size:13px;font-weight:600">${ev.title}</div>
+                <div class="text-xs text-2">${ev.day} ${ev.time} · ${ev.location}</div>
+                <div class="text-xs text-3">${ev.desc} · Expected volume: ${ev.expectedVolume}</div>
+              </div>
+              <div style="text-align:right">
+                <button class="btn btn-sm ${rsvpd ? 'btn-primary' : 'btn-secondary'}" onclick="DMX.rsvpMeetup('${ev.id}')">${rsvpd ? '✅ RSVP\'d' : 'RSVP'}</button>
+                <button class="btn-ghost text-xs" style="display:block;margin-top:4px;color:var(--blue)" onclick="DMX.navigate('gps'); DMX.setGpsLocation(${ev.lat},${ev.lng},'${ev.zone}')">📍 Dash this zone</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('')}
+      <div class="text-xs text-3 mt8">✓ ${Object.keys(state.meetups.rsvps).length} RSVPs · ${state.meetups.attendance} total attended</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">✏️ Update Zone Data</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        ${zones.map((z, i) => html`
+          <details style="background:var(--surface2);border-radius:var(--radius-xs);padding:4px 8px">
+            <summary style="font-size:12px;font-weight:500;padding:4px 0;cursor:pointer">${z.name}</summary>
+            <div class="input-row mt8">
+              <div class="input-group">
+                <label>Earnings</label>
+                <input type="number" value="${z.earnings}" step="0.01" onchange="DMX.updateZone(${i},'earnings',+this.value)">
+              </div>
+              <div class="input-group">
+                <label>Hours</label>
+                <input type="number" value="${z.hours}" step="0.25" onchange="DMX.updateZone(${i},'hours',+this.value)">
+              </div>
+            </div>
+            <div class="input-row">
+              <div class="input-group">
+                <label>Deliveries</label>
+                <input type="number" value="${z.deliveries}" onchange="DMX.updateZone(${i},'deliveries',+this.value)">
+              </div>
+              <div class="input-group">
+                <label>Peak Pay $</label>
+                <input type="number" value="${z.peakPay}" step="0.5" onchange="DMX.updateZone(${i},'peakPay',+this.value)">
+              </div>
+            </div>
+          </details>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// ===== VIEW: GPS =====
+function renderGps() {
+  if (!requirePro()) return renderProUpsell();
+
+  const gps = state.gps;
+  return html`
+    <div class="card card-glass">
+      <div class="card-title" style="justify-content:space-between">
+        <span>📍 GPS Control Center</span>
+        <label class="row" style="gap:6px;font-size:12px">
+          <span class="text-3">Spoofing</span>
+          <input type="checkbox" ${gps.spoofing ? 'checked' : ''} onchange="DMX.toggleSpoofing(this.checked)" style="width:18px;height:18px;accent-color:var(--accent)">
+        </label>
+      </div>
+      ${gps.spoofing ? html`
+        <div class="tag tag-green" style="margin-bottom:8px">● Active — GPS location overridden</div>
+      ` : html`
+        <div class="tag tag-silver" style="margin-bottom:8px">○ Inactive — using real GPS</div>
+      `}
+    </div>
+
+    <div class="card">
+      <div class="card-title">🗺️ Set Location</div>
+      <div class="gps-map-wrap">
+        <canvas id="gpsMap" width="400" height="300"></canvas>
+      </div>
+      <div class="gps-coords mt8">
+        <span id="gpsCoordDisplay">${gps.lat.toFixed(4)}, ${gps.lng.toFixed(4)}</span>
+        <button class="btn-ghost text-sm" onclick="DMX.copyCoords()" style="color:var(--blue)">📋 Copy</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📍 Location Presets</div>
+      <div class="location-presets">
+        ${SACRAMENTO_ZONES.map(z => html`
+          <button class="${gps.lat === z.lat && gps.lng === z.lng ? 'active' : ''}" onclick="DMX.setGpsLocation(${z.lat},${z.lng},'${z.name}')">${z.name}</button>
+        `).join('')}
+      </div>
+      <div class="input-row mt8">
+        <div class="input-group">
+          <label>Latitude</label>
+          <input type="number" id="gpsLat" value="${gps.lat}" step="0.0001" onchange="DMX.setManualGps()">
+        </div>
+        <div class="input-group">
+          <label>Longitude</label>
+          <input type="number" id="gpsLng" value="${gps.lng}" step="0.0001" onchange="DMX.setManualGps()">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🎮 Joystick Control</div>
+      <div class="joystick" id="joystick">
+        <button disabled style="opacity:0.2"></button>
+        <button onclick="DMX.moveGps(1,0)" data-dir="N">↑</button>
+        <button disabled style="opacity:0.2"></button>
+        <button onclick="DMX.moveGps(0,-1)" data-dir="W">←</button>
+        <button class="center" onclick="DMX.resetJoystick()">◉</button>
+        <button onclick="DMX.moveGps(0,1)" data-dir="E">→</button>
+        <button disabled style="opacity:0.2"></button>
+        <button onclick="DMX.moveGps(-1,0)" data-dir="S">↓</button>
+        <button disabled style="opacity:0.2"></button>
+      </div>
+      <div class="speed-control">
+        <span class="text-xs text-3" style="flex:1">Speed:</span>
+        <button class="${gps.speed === 'walk' ? 'active' : ''}" onclick="DMX.setSpeed('walk')">🚶 Walk</button>
+        <button class="${gps.speed === 'bike' ? 'active' : ''}" onclick="DMX.setSpeed('bike')">🚴 Bike</button>
+        <button class="${gps.speed === 'drive' ? 'active' : ''}" onclick="DMX.setSpeed('drive')">🚗 Drive</button>
+        <button class="${gps.speed === 'teleport' ? 'active' : ''}" onclick="DMX.setSpeed('teleport')">⚡ Teleport</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚙️ GPS Settings</div>
+      <div class="input-group">
+        <label>Accuracy (meters)</label>
+        <input type="range" min="1" max="1000" value="${gps.accuracy}" oninput="DMX.setAccuracy(+this.value)" style="width:100%;accent-color:var(--accent)">
+        <div class="row" style="justify-content:space-between">
+          <span class="text-xs text-3">1m (GPS)</span>
+          <span class="text-xs" id="accuracyDisplay">${gps.accuracy}m</span>
+          <span class="text-xs text-3">1000m (IP)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📱 iOS/Android Setup</div>
+      <details>
+        <summary style="font-size:12px;cursor:pointer;color:var(--text2)">How to spoof GPS on iPhone</summary>
+        <div style="font-size:11px;color:var(--text2);margin-top:8px;line-height:1.6">
+          <p><strong>Option 1: Developer Mode (iOS 16+)</strong></p>
+          <p>1. Settings → Privacy & Security → Developer Mode → ON</p>
+          <p>2. Connect iPhone to Mac via USB</p>
+          <p>3. Use <strong>LocationSimulator</strong> (free, open-source)</p>
+          <p>4. Click map → iPhone GPS changes instantly</p>
+          <p>5. Or <strong>export GPX</strong> from our app and import into LocationSimulator</p>
+          <br>
+          <p><strong>Option 2: GeoPort (Windows)</strong></p>
+          <p>1. Enable Developer Mode → Connect via USB</p>
+          <p>2. Run GeoPort → enter coordinates from our app</p>
+          <br>
+          <p><strong>Option 3: Android Mock Location</strong></p>
+          <p>1. Settings → Developer Options → Select Mock Location App</p>
+          <p>2. Install a mock GPS app like FakeGPS</p>
+          <p>3. Enter coordinates from our app into the mock GPS app</p>
+          <br>
+          <p><strong>Option 4: Browser-based</strong></p>
+          <p>Toggle spoofing ON → overrides browser Geolocation API for web tools.</p>
+        </div>
+      </details>
+      <button class="btn btn-sm btn-secondary btn-block mt8" onclick="DMX.exportGpx()">📤 Export GPX Route</button>
+    </div>
+  `;
+}
+
+// ===== VIEW: SETTINGS =====
+function renderSettingsModal() {
+  const pro = state.settings.isPro;
+  const daysLeft = getTrialDaysLeft();
+
+  return html`
+    <h2>⚙️ Settings</h2>
+    ${!pro ? html`
+      <div class="sub-banner" style="margin-bottom:12px">
+        <h3>⭐ ${daysLeft>0 ? `${daysLeft} Days Free Trial` : 'Trial Expired'}</h3>
+        <p>${daysLeft>0 ? 'Unlock everything for $9.99/month' : 'Subscribe to regain access'}</p>
+      </div>
+      <div class="card card-glass text-center" style="margin-bottom:12px">
+        <div class="sub-price">$9.99<small>/month</small></div>
+        <div class="text-sm text-2 mt8">or $89.99/year (save 25%)</div>
+        <button class="btn btn-primary btn-block mt16" onclick="DMX.subscribe()">${daysLeft>0 ? '⭐ Subscribe Now' : '🔓 Reactivate'}</button>
+        <div class="trial-countdown">${daysLeft>0 ? `${daysLeft} day${daysLeft!==1?'s':''} remaining` : 'Trial ended'}</div>
+      </div>
+    ` : html`
+      <div class="card card-glass" style="margin-bottom:12px">
+        <div class="card-title" style="color:var(--gold)">🏆 Pro Member</div>
+        <p class="text-sm text-2">All features unlocked!</p>
+      </div>
+    `}
+
+    <div class="card" style="margin-bottom:12px">
+      <div class="card-title">⚙️ Quick Actions</div>
+      <div class="row" style="flex-wrap:wrap;gap:8px">
+        <button class="btn btn-sm btn-secondary" onclick="DMX.exportData()">📤 Export</button>
+        <button class="btn btn-sm btn-secondary" onclick="document.getElementById('importFile').click()">📥 Import</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="DMX.importData(event)">
+        <button class="btn btn-sm btn-danger" onclick="DMX.clearData()">🗑️ Clear</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px">
+      <div class="card-title">🎨 Theme</div>
+      <div class="row">
+        <button class="btn btn-sm ${state.settings.theme==='dark'?'btn-primary':'btn-secondary'}" onclick="DMX.setTheme('dark')">🌙 Dark</button>
+        <button class="btn btn-sm ${state.settings.theme==='light'?'btn-primary':'btn-secondary'}" onclick="DMX.setTheme('light')">☀️ Light</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px">
+      <div class="card-title">🎯 Platinum Targets (Sacramento)</div>
+      <div class="input-row">
+        <div class="input-group"><label>AR %</label><input type="number" value="${state.settings.platinumTargets.ar}" onchange="DMX.setPlatinumTarget('ar',+this.value)"></div>
+        <div class="input-group"><label>CR %</label><input type="number" value="${state.settings.platinumTargets.cr}" onchange="DMX.setPlatinumTarget('cr',+this.value)"></div>
+      </div>
+      <div class="input-row">
+        <div class="input-group"><label>Rating</label><input type="number" value="${state.settings.platinumTargets.rating}" step="0.1" onchange="DMX.setPlatinumTarget('rating',+this.value)"></div>
+        <div class="input-group"><label>Deliveries</label><input type="number" value="${state.settings.platinumTargets.deliveries}" onchange="DMX.setPlatinumTarget('deliveries',+this.value)"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:10px;color:var(--text3);text-align:center;line-height:1.5">
+        DoorDash Maxx v1.0.0 · Made for Dashers, by Dashers<br>
+        Not affiliated with DoorDash Inc. · Data stored locally<br>
+        Support: dasher@doordashmaxx.app
+      </div>
+    </div>
+    <button class="btn btn-primary btn-block mt8" onclick="DMX.closeModal()">Close</button>
+  `;
+}
+
+function renderProUpsell() {
+  return html`
+    <div class="sub-banner">
+      <h3>⭐ Pro Feature</h3>
+      <p>Subscribe to unlock this and all other features</p>
+      <button class="btn btn-primary btn-block mt8" onclick="DMX.openSettings()">View Plans</button>
+    </div>
+  `;
+}
+
+// ===== VIEW: SOCIAL =====
+function renderSocial() {
+  if (!requirePro()) return renderProUpsell();
+  const posts = state.social.posts;
+  const profile = state.social.profile;
+  const sortedPosts = [...posts].sort((a,b) => b.timestamp - a.timestamp);
+
+  // Leaderboard
+  const totalEarnings = state.shifts.reduce((s, sh) => s + (sh.earnings||0), 0);
+  const lb = [
+    {name:profile.displayName||'You',earnings:totalEarnings,deliveries:state.shifts.reduce((s,sh)=>s+(sh.deliveries||0),0),tier:getTier(),streak:state.revenueShare.streakDays,avatar:profile.avatar||'🚗'},
+    {name:'PlatinumDasher',earnings:totalEarnings*1.3,deliveries:Math.round(state.shifts.length*1.2),tier:'platinum',streak:23,avatar:'🏆'},
+    {name:'SacTownRider',earnings:totalEarnings*0.9,deliveries:Math.round(state.shifts.length*1.4),tier:'gold',streak:12,avatar:'🚴'},
+    {name:'ElkGrovePro',earnings:totalEarnings*1.1,deliveries:state.shifts.length*1.1,tier:'platinum',streak:18,avatar:'💎'},
+    {name:'FolsomFlash',earnings:totalEarnings*0.8,deliveries:state.shifts.length*0.9,tier:'silver',streak:7,avatar:'⚡'}
+  ].sort((a,b) => b.earnings - a.earnings);
+
+  return html`
+    <div class="card card-glass">
+      <div class="card-title" style="justify-content:space-between">
+        <span>👤 Your Profile</span>
+        <button class="btn-ghost text-sm" onclick="DMX.editProfile()" style="color:var(--blue)">✏️ Edit</button>
+      </div>
+      <div class="row" style="gap:12px">
+        <span style="font-size:36px">${profile.avatar||'🚗'}</span>
+        <div>
+          <div style="font-size:16px;font-weight:600">${profile.displayName||'Dasher'}</div>
+          <div class="text-xs text-2">${profile.bio||''}</div>
+          <div class="text-xs text-3 mt4">Joined ${formatDateFull(profile.joinDate)} · ${state.shifts.length} shifts · ${formatCurrency(totalEarnings)} earned</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🏆 Leaderboard — Sacramento Market</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Dasher</th><th>Earnings</th><th>Del</th><th>Tier</th><th>🔥</th></tr></thead>
+          <tbody>
+            ${lb.map((d, i) => html`
+              <tr style="${i===0?'background:var(--surface2);border-radius:4px':''}">
+                <td style="font-weight:700;color:${i===0?'var(--gold)':i<3?'var(--text2)':'var(--text3)'}">${i===0?'👑':i===1?'🥈':i===2?'🥉':`#${i+1}`}</td>
+                <td>${d.avatar} ${d.name}</td>
+                <td style="color:var(--green);font-weight:600">${formatCurrency(d.earnings)}</td>
+                <td>${d.deliveries}</td>
+                <td><span class="tag tag-${d.tier==='platinum'?'platinum':d.tier==='gold'?'gold':d.tier==='silver'?'silver':''}" style="font-size:8px">${d.tier}</span></td>
+                <td>${d.streak>0?`🔥${d.streak}d`:''}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="justify-content:space-between">
+        <span>💬 Dasher Feed</span>
+        <span class="text-xs text-3">${sortedPosts.length} posts</span>
+      </div>
+      <div class="input-group mb8">
+        <textarea id="postInput" placeholder="What's happening in your zone? Share tips, hot spots, hidden tip orders..." style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-xs);padding:10px;color:var(--text);font-size:13px;resize:none;height:60px"></textarea>
+        <button class="btn btn-sm btn-primary" onclick="DMX.createPost()">📤 Post</button>
+      </div>
+      ${sortedPosts.slice(0, 20).map(p => html`
+        <div style="background:var(--surface2);border-radius:var(--radius-sm);padding:10px;margin-bottom:6px">
+          <div class="row" style="justify-content:space-between">
+            <div class="row" style="gap:6px">
+              <span style="font-size:20px">${p.avatar||'🚗'}</span>
+              <div>
+                <div style="font-size:12px;font-weight:600">${p.author} <span class="text-xs text-3">${p.type==='system'?'📢':''} · ${timeAgo(p.timestamp)}</span></div>
+                <div style="font-size:12px;color:var(--text);margin-top:2px">${p.content}</div>
+              </div>
+            </div>
+          </div>
+          <div class="row mt8" style="gap:12px">
+            <button class="btn-ghost text-xs" style="color:var(--text2)" onclick="DMX.tipPost('${p.id}')">🔥 ${p.tips||0}</button>
+            <button class="btn-ghost text-xs" style="color:var(--text2)" onclick="DMX.replyToPost('${p.id}')">💬 Reply</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+// ===== UTILITY: Time Ago =====
+function timeAgo(ts) {
+  const sec = Math.floor((Date.now() - ts) / 1000);
+  if (sec < 60) return 'just now';
+  const min = Math.floor(sec / 60);
+  if (min < 60) return `${min}m ago`;
+  const hr = Math.floor(min / 60);
+  if (hr < 24) return `${hr}h ago`;
+  const d = Math.floor(hr / 24);
+  return `${d}d ago`;
+}
+
+// ===== GAUGE INIT =====
+function initGauges() {
+  requestAnimationFrame(() => {
+    $$('.gauge-canvas').forEach(canvas => {
+      const val = parseFloat(canvas.dataset.gaugeValue);
+      const max = parseFloat(canvas.dataset.gaugeMax);
+      const label = canvas.dataset.gaugeLabel;
+      drawGauge(canvas, val, max, label);
+    });
+  });
+}
+
+function drawGauge(canvas, value, max, label) {
+  const ctx = canvas.getContext('2d');
+  const rect = canvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  ctx.scale(dpr, dpr);
+
+  const w = rect.width;
+  const h = rect.height;
+  const cx = w / 2;
+  const cy = h * 0.55;
+  const r = Math.min(w, h) * 0.35;
+  const pct = Math.min(1, value / max);
+
+  ctx.clearRect(0, 0, w, h);
+
+  // Background arc
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, Math.PI * 0.75, Math.PI * 2.25);
+  ctx.strokeStyle = 'var(--border)';
+  ctx.lineWidth = 8;
+  ctx.stroke();
+
+  // Value arc
+  const endAngle = Math.PI * 0.75 + pct * Math.PI * 1.5;
+  const gradient = ctx.createLinearGradient(0, 0, w, 0);
+  gradient.addColorStop(0, pct >= 1 ? '#22c55e' : '#ef4444');
+  gradient.addColorStop(1, pct >= 1 ? '#22c55e' : '#eab308');
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, Math.PI * 0.75, endAngle);
+  ctx.strokeStyle = gradient;
+  ctx.lineWidth = 8;
+  ctx.lineCap = 'round';
+  ctx.stroke();
+
+  // Center text
+  ctx.fillStyle = 'var(--text)';
+  ctx.font = `bold ${Math.round(rect.width * 0.13)}px var(--font)`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(`${value}`, cx, cy - 6);
+
+  ctx.fillStyle = 'var(--text3)';
+  ctx.font = `${Math.round(rect.width * 0.08)}px var(--font)`;
+  ctx.fillText(max.toString(), cx, cy + 16);
+}
+
+// ===== EARNINGS CHART =====
+function initEarningsChart() {
+  const canvas = document.getElementById('earningsChart');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const rect = canvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  ctx.scale(dpr, dpr);
+
+  const w = rect.width;
+  const h = rect.height;
+  const pad = {top:10, bottom:20, left:40, right:10};
+  const cw = w - pad.left - pad.right;
+  const ch = h - pad.top - pad.bottom;
+
+  // Get last 7 days
+  const data = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(Date.now() - i*86400000);
+    const ds = d.toISOString().split('T')[0];
+    const dayShifts = state.shifts.filter(s => s.date === ds);
+    data.push(dayShifts.reduce((sum, s) => sum + (s.earnings||0), 0));
+  }
+
+  const maxVal = Math.max(...data, 1);
+
+  ctx.clearRect(0, 0, w, h);
+
+  // Grid lines
+  ctx.strokeStyle = 'var(--border)';
+  ctx.lineWidth = 0.5;
+  for (let i = 0; i <= 4; i++) {
+    const y = pad.top + (ch * i / 4);
+    ctx.beginPath();
+    ctx.moveTo(pad.left, y);
+    ctx.lineTo(w - pad.right, y);
+    ctx.stroke();
+    ctx.fillStyle = 'var(--text3)';
+    ctx.font = '9px var(--font)';
+    ctx.textAlign = 'right';
+    ctx.fillText('$' + Math.round(maxVal * (1 - i/4)), pad.left - 4, y + 3);
+  }
+
+  // Line
+  const points = data.map((v, i) => ({
+    x: pad.left + (cw * i / (data.length - 1 || 1)),
+    y: pad.top + ch * (1 - v / maxVal)
+  }));
+
+  // Fill
+  ctx.beginPath();
+  ctx.moveTo(points[0].x, pad.top + ch);
+  points.forEach(p => ctx.lineTo(p.x, p.y));
+  ctx.lineTo(points[points.length-1].x, pad.top + ch);
+  ctx.closePath();
+  const grad = ctx.createLinearGradient(0, pad.top, 0, pad.top + ch);
+  grad.addColorStop(0, 'rgba(255,107,53,0.3)');
+  grad.addColorStop(1, 'rgba(255,107,53,0)');
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // Stroke
+  ctx.beginPath();
+  points.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+  ctx.strokeStyle = 'var(--accent)';
+  ctx.lineWidth = 2;
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+
+  // Points
+  points.forEach((p, i) => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+    ctx.fillStyle = 'var(--accent)';
+    ctx.fill();
+    ctx.strokeStyle = 'var(--card)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  });
+
+  // Labels
+  const labels = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const todayIdx = new Date().getDay();
+  const ordered = [...labels.slice(todayIdx + 1 || 7), ...labels.slice(0, todayIdx + 1 || 7)];
+  data.forEach((v, i) => {
+    ctx.fillStyle = 'var(--text3)';
+    ctx.font = '9px var(--font)';
+    ctx.textAlign = 'center';
+    ctx.fillText(ordered[i] || '', points[i].x, pad.top + ch + 14);
+  });
+}
+
+// ===== ZONE HEATMAP =====
+function initHeatmap() {
+  const canvas = document.getElementById('zoneHeatmap');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const rect = canvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  ctx.scale(dpr, dpr);
+
+  const w = rect.width;
+  const h = rect.height;
+  const cols = 4;
+  const rows = 2;
+  const cellW = w / cols;
+  const cellH = h / rows;
+  const zones = state.zones;
+  const maxEarnings = Math.max(...zones.map(z => z.earnings), 1);
+
+  ctx.clearRect(0, 0, w, h);
+
+  // Draw simplified Sac map background
+  ctx.fillStyle = 'var(--surface2)';
+  ctx.fillRect(0, 0, w, h);
+
+  // Grid lines
+  ctx.strokeStyle = 'var(--border)';
+  ctx.lineWidth = 0.5;
+  for (let i = 0; i <= cols; i++) {
+    ctx.beginPath();
+    ctx.moveTo(i * cellW, 0);
+    ctx.lineTo(i * cellW, h);
+    ctx.stroke();
+  }
+  for (let i = 0; i <= rows; i++) {
+    ctx.beginPath();
+    ctx.moveTo(0, i * cellH);
+    ctx.lineTo(w, i * cellH);
+    ctx.stroke();
+  }
+
+  // Draw zone cells
+  zones.slice(0, cols * rows).forEach((z, i) => {
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    const x = col * cellW;
+    const y = row * cellH;
+    const heat = z.earnings / maxEarnings;
+
+    let color;
+    if (heat > 0.7) color = `rgba(239,68,68,${0.3 + heat * 0.5})`;
+    else if (heat > 0.4) color = `rgba(234,179,8,${0.3 + heat * 0.4})`;
+    else color = `rgba(34,197,94,${0.2 + heat * 0.4})`;
+
+    ctx.fillStyle = color;
+    ctx.fillRect(x + 2, y + 2, cellW - 4, cellH - 4);
+
+    // Zone name
+    ctx.fillStyle = 'var(--text)';
+    ctx.font = `bold ${Math.round(rect.width * 0.035)}px var(--font)`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(z.name.substring(0, 8), x + cellW/2, y + cellH/2 - 8);
+
+    // Earnings
+    ctx.fillStyle = 'var(--text2)';
+    ctx.font = `${Math.round(rect.width * 0.03)}px var(--font)`;
+    ctx.fillText(formatCurrency(z.earnings), x + cellW/2, y + cellH/2 + 10);
+  });
+}
+
+// ===== GPS MAP =====
+let gpsMapCtx = null;
+
+function initGpsMap() {
+  const canvas = document.getElementById('gpsMap');
+  if (!canvas) return;
+  gpsMapCtx = canvas.getContext('2d');
+  const rect = canvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  gpsMapCtx.scale(dpr, dpr);
+  drawGpsMap();
+
+  // Click to set location
+  canvas.addEventListener('click', (e) => {
+    const r = canvas.getBoundingClientRect();
+    const x = (e.clientX - r.left) / rect.width;
+    const y = (e.clientY - r.top) / rect.height;
+    // Map screen coords to lat/lng (simplified Sac area projection)
+    const lngRange = 0.4;
+    const latRange = 0.3;
+    const lng = -121.6 + x * lngRange;
+    const lat = 38.35 + (1 - y) * latRange;
+    state.gps.lat = parseFloat(lat.toFixed(4));
+    state.gps.lng = parseFloat(lng.toFixed(4));
+    saveState();
+    drawGpsMap();
+    updateGpsUI();
+  });
+}
+
+function drawGpsMap() {
+  const ctx = gpsMapCtx;
+  if (!ctx) return;
+  const canvas = ctx.canvas;
+  const w = canvas.width;
+  const h = canvas.height;
+
+  ctx.clearRect(0, 0, w, h);
+
+  // Dark background
+  ctx.fillStyle = '#1a1a2e';
+  ctx.fillRect(0, 0, w, h);
+
+  // Grid
+  ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+  ctx.lineWidth = 0.5;
+  for (let i = 0; i < 20; i++) {
+    ctx.beginPath();
+    ctx.moveTo(i * w / 20, 0);
+    ctx.lineTo(i * w / 20, h);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0, i * h / 20);
+    ctx.lineTo(w, i * h / 20);
+    ctx.stroke();
+  }
+
+  // Draw zones as dots
+  const lngRange = 0.4;
+  const latRange = 0.3;
+  const minLng = -121.6;
+  const maxLat = 38.65;
+
+  SACRAMENTO_ZONES.forEach((z, i) => {
+    const x = ((z.lng - minLng) / lngRange) * w;
+    const y = ((maxLat - z.lat) / latRange) * h;
+    if (x < 0 || x > w || y < 0 || y > h) return;
+
+    ctx.beginPath();
+    ctx.arc(x, y, 6, 0, Math.PI * 2);
+    const zoneData = state.zones[i];
+    const heat = zoneData ? zoneData.earnings / Math.max(...state.zones.map(z=>z.earnings),1) : 0;
+    ctx.fillStyle = heat > 0.7 ? 'rgba(239,68,68,0.6)' : heat > 0.4 ? 'rgba(234,179,8,0.6)' : 'rgba(34,197,94,0.6)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(255,255,255,0.6)';
+    ctx.font = '9px var(--font)';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText(z.name, x, y - 8);
+  });
+
+  // Draw current GPS position (pulsing dot)
+  const cx = ((state.gps.lng - minLng) / lngRange) * w;
+  const cy = ((maxLat - state.gps.lat) / latRange) * h;
+
+  if (state.gps.spoofing) {
+    // Pulse ring
+    const pulse = Date.now() / 500;
+    const radius = 15 + Math.sin(pulse) * 5;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,107,53,0.15)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,107,53,0.3)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+
+  // Main dot
+  ctx.beginPath();
+  ctx.arc(cx, cy, 8, 0, Math.PI * 2);
+  ctx.fillStyle = state.gps.spoofing ? 'var(--accent)' : '#3b82f6';
+  ctx.fill();
+  ctx.strokeStyle = '#fff';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Accuracy circle
+  const accuracyPx = state.gps.accuracy * (w / lngRange / 111320);
+  ctx.beginPath();
+  ctx.arc(cx, cy, Math.max(accuracyPx, 10), 0, Math.PI * 2);
+  ctx.fillStyle = state.gps.spoofing ? 'rgba(255,107,53,0.08)' : 'rgba(59,130,246,0.08)';
+  ctx.fill();
+  ctx.strokeStyle = state.gps.spoofing ? 'rgba(255,107,53,0.2)' : 'rgba(59,130,246,0.2)';
+  ctx.lineWidth = 1;
+  ctx.setLineDash([4, 4]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Crosshair lines
+  ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+  ctx.lineWidth = 0.5;
+  ctx.beginPath();
+  ctx.moveTo(cx - 15, cy);
+  ctx.lineTo(cx - 5, cy);
+  ctx.moveTo(cx + 5, cy);
+  ctx.lineTo(cx + 15, cy);
+  ctx.moveTo(cx, cy - 15);
+  ctx.lineTo(cx, cy - 5);
+  ctx.moveTo(cx, cy + 5);
+  ctx.lineTo(cx, cy + 15);
+  ctx.stroke();
+
+  // Label
+  ctx.fillStyle = 'rgba(255,255,255,0.7)';
+  ctx.font = 'bold 11px var(--font)';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'bottom';
+  ctx.fillText(`${state.gps.lat.toFixed(4)}, ${state.gps.lng.toFixed(4)}`, 8, h - 8);
+  ctx.fillStyle = 'rgba(255,255,255,0.4)';
+  ctx.font = '9px var(--font)';
+  ctx.fillText(`Accuracy: ±${state.gps.accuracy}m`, 8, h - 20);
+
+  if (state.gps.spoofing) {
+    ctx.fillStyle = 'rgba(34,197,94,0.8)';
+    ctx.font = 'bold 10px var(--font)';
+    ctx.textAlign = 'right';
+    ctx.fillText('● SPOOFING ACTIVE', w - 8, 16);
+  }
+
+  // Animation handled by outer loop
+}
+
+function updateGpsUI() {
+  const display = $('#gpsCoordDisplay');
+  if (display) display.textContent = `${state.gps.lat.toFixed(4)}, ${state.gps.lng.toFixed(4)}`;
+  const latInput = $('#gpsLat');
+  const lngInput = $('#gpsLng');
+  if (latInput) latInput.value = state.gps.lat;
+  if (lngInput) lngInput.value = state.gps.lng;
+  const accDisplay = $('#accuracyDisplay');
+  if (accDisplay) accDisplay.textContent = state.gps.accuracy + 'm';
+  // Update preset buttons
+  $$('.location-presets button').forEach(btn => {
+    btn.classList.toggle('active', false);
+  });
+}
+
+// ===== DMX GLOBAL API =====
+window.DMX = {
+  navigate,
+  closeModal,
+
+  logShift() {
+    showModal(`
+      <h2>+ Log Shift</h2>
+      <div class="input-group">
+        <label>Date</label>
+        <input type="date" id="shiftDate" value="${today()}">
+      </div>
+      <div class="input-row">
+        <div class="input-group">
+          <label>Earnings ($)</label>
+          <input type="number" id="shiftEarnings" step="0.01" placeholder="0.00">
+        </div>
+        <div class="input-group">
+          <label>Hours</label>
+          <input type="number" id="shiftHours" step="0.25" placeholder="0">
+        </div>
+      </div>
+      <div class="input-row">
+        <div class="input-group">
+          <label>Deliveries</label>
+          <input type="number" id="shiftDeliveries" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label>Mileage</label>
+          <input type="number" id="shiftMileage" step="0.1" placeholder="0">
+        </div>
+      </div>
+      <div class="input-group">
+        <label>Tips ($)</label>
+        <input type="number" id="shiftTips" step="0.01" placeholder="0.00">
+      </div>
+      <div class="input-group">
+        <label>Zone</label>
+        <select id="shiftZone">
+          <option value="">Any</option>
+          ${SACRAMENTO_ZONES.map(z => `<option value="${z.name}">${z.name}</option>`).join('')}
+        </select>
+      </div>
+      <button class="btn btn-primary btn-block mt16" onclick="DMX.saveShift()">Save Shift</button>
+    `);
+  },
+
+  saveShift() {
+    const date = $('#shiftDate')?.value;
+    const earnings = parseFloat($('#shiftEarnings')?.value) || 0;
+    const hours = parseFloat($('#shiftHours')?.value) || 0;
+    const deliveries = parseInt($('#shiftDeliveries')?.value) || 0;
+    const mileage = parseFloat($('#shiftMileage')?.value) || 0;
+    const tips = parseFloat($('#shiftTips')?.value) || 0;
+    const zone = $('#shiftZone')?.value || '';
+
+    if (!date || earnings === 0) {
+      toast('Please enter a date and earnings');
+      return;
+    }
+
+    state.shifts.push({id:Date.now(), date, earnings, hours, deliveries, mileage, tips, zone});
+    saveState();
+    closeModal();
+    toast('Shift logged!');
+    render();
+  },
+
+  deleteShift(index) {
+    if (confirm('Delete this shift?')) {
+      state.shifts.splice(index, 1);
+      saveState();
+      render();
+      toast('Shift deleted');
+    }
+  },
+
+  updatePlatinum(key, value) {
+    state.platinum[key] = value;
+    saveState();
+    render();
+  },
+
+  updateZone(index, key, value) {
+    state.zones[index][key] = value;
+    saveState();
+    render();
+  },
+
+  toggleSpoofing(enabled) {
+    state.gps.spoofing = enabled;
+    if (enabled) {
+      overrideGeolocation();
+    } else {
+      restoreGeolocation();
+    }
+    saveState();
+    render();
+    toast(enabled ? 'GPS spoofing activated' : 'GPS spoofing deactivated');
+  },
+
+  setGpsLocation(lat, lng, name) {
+    state.gps.lat = lat;
+    state.gps.lng = lng;
+    if (state.gps.spoofing) {
+      overrideGeolocation();
+    }
+    saveState();
+    drawGpsMap();
+ updateGpsUI();
+    toast(`📍 Set to ${name}`);
+  },
+
+  setManualGps() {
+    const lat = parseFloat($('#gpsLat')?.value);
+    const lng = parseFloat($('#gpsLng')?.value);
+    if (isNaN(lat) || isNaN(lng)) return;
+    state.gps.lat = lat;
+    state.gps.lng = lng;
+    if (state.gps.spoofing) overrideGeolocation();
+    saveState();
+    drawGpsMap();
+    updateGpsUI();
+  },
+
+  moveGps(dirLat, dirLng) {
+    const speedMultiplier = {walk:0.00005, bike:0.00015, drive:0.0004, teleport:0.005};
+    const step = speedMultiplier[state.gps.speed] || 0.00005;
+    state.gps.lat = parseFloat((state.gps.lat + dirLat * step).toFixed(6));
+    state.gps.lng = parseFloat((state.gps.lng + dirLng * step).toFixed(6));
+    if (state.gps.spoofing) overrideGeolocation();
+    saveState();
+    drawGpsMap();
+    updateGpsUI();
+  },
+  resetJoystick() {
+    state.gps.lat = 38.5816;
+    state.gps.lng = -121.4944;
+    saveState();
+    drawGpsMap();
+    updateGpsUI();
+    toast('Reset to Downtown Sacramento');
+  },
+
+  setSpeed(speed) {
+    state.gps.speed = speed;
+    saveState();
+    render();
+  },
+
+  setAccuracy(val) {
+    state.gps.accuracy = parseInt(val);
+    saveState();
+    drawGpsMap();
+    updateGpsUI();
+  },
+
+  copyCoords() {
+    copyToClipboard(`${state.gps.lat}, ${state.gps.lng}`);
+  },
+
+  copyText(text) {
+    copyToClipboard(text);
+  },
+
+  exportGpx() {
+    const zones = SACRAMENTO_ZONES;
+    let gpx = `<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="DoorDashMaxx" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>DoorDash Maxx - Sacramento Hot Zones</name>
+    <desc>Exported from DoorDash Maxx on ${today()}</desc>
+  </metadata>
+  <wpt lat="${state.gps.lat}" lon="${state.gps.lng}">
+    <name>Current Position</name>
+    <sym>flag</sym>
+  </wpt>
+${zones.map(z => `  <wpt lat="${z.lat}" lon="${z.lng}">
+    <name>${z.name}</name>
+    <sym>marker</sym>
+  </wpt>`).join('\n')}
+</gpx>`;
+    const blob = new Blob([gpx], {type:'application/gpx+xml'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `doordashmaxx_route_${today()}.gpx`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast('GPX exported! Import into LocationSimulator');
+  },
+
+  subscribe() {
+    state.settings.isPro = true;
+    saveState();
+    render();
+    toast('🎉 Welcome to DoorDash Maxx Pro!');
+    navigate('dashboard');
+  },
+
+  exportData() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `doordashmaxx_backup_${today()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast('Data exported!');
+  },
+
+  importData(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const data = JSON.parse(e.target.result);
+        state = deepMerge(defaultState(), data);
+        saveState();
+        render();
+        toast('Data imported!');
+      } catch(err) {
+        toast('Invalid file');
+      }
+    };
+    reader.readAsText(file);
+  },
+
+  clearData() {
+    if (confirm('Delete ALL data? This cannot be undone.')) {
+      if (confirm('Are you sure?')) {
+        localStorage.removeItem('doordashmaxx_state');
+        state = defaultState();
+        saveState();
+        render();
+        toast('Data cleared');
+      }
+    }
+  },
+
+  setTheme(theme) {
+    state.settings.theme = theme;
+    document.documentElement.classList.toggle('light', theme === 'light');
+    saveState();
+    render();
+  },
+
+  setPlatinumTarget(key, value) {
+    state.settings.platinumTargets[key] = value;
+    saveState();
+    render();
+  },
+
+  openSettings() {
+    showModal(renderSettingsModal(), {closable:true});
+  },
+
+  createPost() {
+    const input = $('#postInput');
+    if (!input || !input.value.trim()) return toast('Write something!');
+    state.social.posts.push({
+      id:'p'+Date.now(),author:state.social.profile.displayName||'Dasher',
+      avatar:state.social.profile.avatar||'🚗',content:input.value.trim(),
+      tips:0,replies:[],timestamp:Date.now(),type:'user'
+    });
+    state.revenueShare.socialPosts = state.social.posts.filter(p => p.type==='user').length;
+    input.value = '';
+    saveState(); render(); toast('Posted to feed!');
+  },
+
+  tipPost(id) {
+    const post = state.social.posts.find(p => p.id === id);
+    if (post) { post.tips = (post.tips||0) + 1; saveState(); render(); }
+  },
+
+  replyToPost(id) {
+    const msg = prompt('Your reply:');
+    if (!msg) return;
+    const post = state.social.posts.find(p => p.id === id);
+    if (post) {
+      post.replies.push({author:state.social.profile.displayName||'Dasher',content:msg,timestamp:Date.now()});
+      saveState(); render();
+    }
+  },
+
+  editProfile() {
+    const p = state.social.profile;
+    showModal(`
+      <h2>✏️ Edit Profile</h2>
+      <div class="input-group"><label>Display Name</label><input type="text" id="editName" value="${p.displayName}"></div>
+      <div class="input-group mt8"><label>Bio</label><input type="text" id="editBio" value="${p.bio||''}"></div>
+      <div class="input-group mt8"><label>Avatar (emoji)</label>
+        <div class="row" style="font-size:28px;gap:6px;flex-wrap:wrap">
+          ${['🚗','🚴','🏆','💎','🍕','⚡','🔥','👑','🚀','💪'].map(e => `<button class="btn-ghost" style="font-size:28px" onclick="document.getElementById('editAvatar').value='${e}'; toast('Selected ${e}')">${e}</button>`).join('')}
+        </div>
+        <input type="text" id="editAvatar" value="${p.avatar||'🚗'}" style="margin-top:4px">
+      </div>
+      <button class="btn btn-primary btn-block mt16" onclick="DMX.saveProfile()">Save Profile</button>
+    `);
+  },
+
+  saveProfile() {
+    const name = $('#editName')?.value;
+    const bio = $('#editBio')?.value;
+    const avatar = $('#editAvatar')?.value;
+    if (name) { state.social.profile.displayName = name; state.social.profile.bio = bio; state.social.profile.avatar = avatar||'🚗'; saveState(); closeModal(); render(); toast('Profile saved!'); }
+  },
+
+  addReferral() {
+    state.revenueShare.referrals++;
+    state.settings.referralEarnings = (state.settings.referralEarnings||0) + 2.99;
+    saveState(); render(); toast('🎉 Referral added! You earn 30% commission');
+  },
+
+  rsvpMeetup(id) {
+    if (state.meetups.rsvps[id]) { delete state.meetups.rsvps[id]; toast('RSVP cancelled'); }
+    else { state.meetups.rsvps[id] = true; state.meetups.attendance++; state.revenueShare.meetupsAttended = Object.keys(state.meetups.rsvps).length; toast('✅ RSVP confirmed!'); }
+    saveState(); render();
+  }
+};
+
+// ===== GEOLOCATION OVERRIDE =====
+let originalGetCurrentPosition = null;
+let originalWatchPosition = null;
+
+function overrideGeolocation() {
+  if (!originalGetCurrentPosition) {
+    originalGetCurrentPosition = navigator.geolocation.getCurrentPosition;
+    originalWatchPosition = navigator.geolocation.watchPosition;
+  }
+
+  const makePosition = () => ({
+    coords: {
+      latitude: state.gps.lat,
+      longitude: state.gps.lng,
+      accuracy: state.gps.accuracy,
+      altitude: null,
+      altitudeAccuracy: null,
+      heading: null,
+      speed: null
+    },
+    timestamp: Date.now()
+  });
+
+  navigator.geolocation.getCurrentPosition = function(success, error, options) {
+    setTimeout(() => {
+      if (success) success(makePosition());
+    }, 100);
+  };
+
+  navigator.geolocation.watchPosition = function(success, error, options) {
+    const id = setInterval(() => {
+      if (success) success(makePosition());
+    }, 1000);
+    return id;
+  };
+}
+
+function restoreGeolocation() {
+  if (originalGetCurrentPosition) {
+    navigator.geolocation.getCurrentPosition = originalGetCurrentPosition;
+    navigator.geolocation.watchPosition = originalWatchPosition;
+  }
+}
+
+function copyToClipboard(text) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => toast('Copied!'));
+  } else {
+    const el = document.createElement('textarea');
+    el.value = text;
+    document.body.appendChild(el);
+    el.select();
+    document.execCommand('copy');
+    document.body.removeChild(el);
+    toast('Copied!');
+  }
+}
+
+// ===== INIT =====
+function init() {
+  // Apply theme
+  document.documentElement.classList.toggle('light', state.settings.theme === 'light');
+
+  // Tab navigation
+  $$('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      navigate(tab.dataset.view);
+    });
+  });
+
+  // Initial render
+  render();
+
+  // Apply GPS override if active
+  if (state.gps.spoofing) {
+    overrideGeolocation();
+  }
+
+  // GPS map animation loop (handles spoofing pulsing)
+  function gpsAnimLoop() {
+    if (currentView === 'gps') {
+      drawGpsMap();
+    }
+    requestAnimationFrame(gpsAnimLoop);
+  }
+  requestAnimationFrame(gpsAnimLoop);
+}
+
+// Start on DOM ready
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+
+})();
+</script>
+</body>
+</html>
